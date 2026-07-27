@@ -1,6 +1,6 @@
 package com.korit.florographyapi.entity;
 
-import com.korit.florographyapi.shareboard.dto.CommentResponse;
+import com.korit.florographyapi.comment.dto.CommentResponse;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

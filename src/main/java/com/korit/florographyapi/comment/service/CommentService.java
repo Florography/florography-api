@@ -1,9 +1,9 @@
-package com.korit.florographyapi.shareboard.service;
+package com.korit.florographyapi.comment.service;
 
-import com.korit.florographyapi.shareboard.dto.CommentCreateRequest;
-import com.korit.florographyapi.shareboard.dto.CommentModifyRequest;
-import com.korit.florographyapi.shareboard.dto.CommentResponse;
-import com.korit.florographyapi.shareboard.mapper.CommentMapper;
+import com.korit.florographyapi.comment.dto.CommentCreateRequest;
+import com.korit.florographyapi.comment.dto.CommentModifyRequest;
+import com.korit.florographyapi.comment.dto.CommentResponse;
+import com.korit.florographyapi.comment.mapper.CommentMapper;
 import com.korit.florographyapi.dto.CreateResponse;
 import com.korit.florographyapi.entity.Comment;
 import lombok.RequiredArgsConstructor;

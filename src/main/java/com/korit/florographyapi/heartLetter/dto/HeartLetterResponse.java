@@ -1,4 +1,4 @@
-package com.korit.florographyapi.HeartLetter.dto;
+package com.korit.florographyapi.heartLetter.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

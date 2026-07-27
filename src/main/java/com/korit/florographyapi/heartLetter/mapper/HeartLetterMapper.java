@@ -1,4 +1,4 @@
-package com.korit.florographyapi.HeartLetter.mapper;
+package com.korit.florographyapi.heartLetter.mapper;
 
 import com.korit.florographyapi.entity.HeartLetter;
 import org.apache.ibatis.annotations.Mapper;

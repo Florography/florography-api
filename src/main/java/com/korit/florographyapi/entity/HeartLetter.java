@@ -1,6 +1,6 @@
 package com.korit.florographyapi.entity;
 
-import com.korit.florographyapi.HeartLetter.dto.HeartLetterResponse;
+import com.korit.florographyapi.heartLetter.dto.HeartLetterResponse;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

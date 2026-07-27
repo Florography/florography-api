@@ -1,9 +1,9 @@
-package com.korit.florographyapi.HeartLetter.service;
+package com.korit.florographyapi.heartLetter.service;
 
-import com.korit.florographyapi.HeartLetter.dto.HeartLetterCreateRequest;
-import com.korit.florographyapi.HeartLetter.dto.HeartLetterModifyRequest;
-import com.korit.florographyapi.HeartLetter.dto.HeartLetterResponse;
-import com.korit.florographyapi.HeartLetter.mapper.HeartLetterMapper;
+import com.korit.florographyapi.heartLetter.dto.HeartLetterCreateRequest;
+import com.korit.florographyapi.heartLetter.dto.HeartLetterModifyRequest;
+import com.korit.florographyapi.heartLetter.dto.HeartLetterResponse;
+import com.korit.florographyapi.heartLetter.mapper.HeartLetterMapper;
 import com.korit.florographyapi.dto.CreateResponse;
 import com.korit.florographyapi.entity.HeartLetter;
 import lombok.RequiredArgsConstructor;

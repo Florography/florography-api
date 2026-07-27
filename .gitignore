@@ -1,5 +1,11 @@
 
+# Environment files - DO NOT COMMIT
 application-secret.yaml
+application-local.yaml
+application-prod.yaml
+.env
+.env.local
+.env.production
 
 HELP.md
 .gradle

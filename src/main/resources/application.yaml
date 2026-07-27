@@ -1,7 +1,10 @@
 spring:
   application:
-    name: florography-api
+    name: florography
   profiles:
+    group:
+      def: [dev, db, secret]
+      prod: [prod, db, secret]
     include: secret
 
 mybatis:
@@ -13,4 +16,19 @@ mybatis:
 
 app:
   oauth2:
-    redirect-uri: http://localhost:5173/auth/oauth2/callback
+    redirect-uri: http://florography.store/auth/oauth2/callback
+
+---
+
+spring:
+  config:
+    activeate:
+      on-profile: dev
+
+---
+
+
+spring:
+  config:
+    activeate:
+      on-profile: prod

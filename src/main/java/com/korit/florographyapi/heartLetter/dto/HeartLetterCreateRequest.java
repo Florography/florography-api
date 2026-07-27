@@ -1,4 +1,4 @@
-package com.korit.florographyapi.HeartLetter.dto;
+package com.korit.florographyapi.heartLetter.dto;
 
 import com.korit.florographyapi.entity.HeartLetter;
 import lombok.Data;
@@ -6,8 +6,7 @@ import lombok.Data;
 import java.time.LocalDate;
 
 @Data
-public class HeartLetterModifyRequest {
-    private Long id;
+public class HeartLetterCreateRequest {
     private String userId;
     private String title;
     private String recipient;
@@ -18,14 +17,13 @@ public class HeartLetterModifyRequest {
 
     public HeartLetter toHeartLetter() {
         return HeartLetter.builder()
-                .id(id)
                 .userId(userId)
                 .title(title)
                 .recipient(recipient)
                 .body(body)
                 .paperTheme(paperTheme)
                 .fontSize(fontSize)
-                .createdAt(createdAt)
+                .createdAt(LocalDate.now())
                 .build();
 
     }

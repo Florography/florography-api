@@ -1,4 +1,4 @@
-package com.korit.florographyapi.shareboard.dto;
+package com.korit.florographyapi.comment.dto;
 
 import lombok.Builder;
 import lombok.Data;
