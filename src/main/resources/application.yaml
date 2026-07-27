@@ -3,9 +3,9 @@ spring:
     name: florography
   profiles:
     group:
-      def: [dev, db, secret]
-      prod: [prod, db, secret]
-    include: secret
+      def: [dev, secret]
+      prod: [prod, secret]
+    include: prod
 
 mybatis:
   mapper-locations: classpath:mapper/**/*.xml
@@ -25,6 +25,9 @@ spring:
     activeate:
       on-profile: dev
 
+client:
+  url: http://localhost:5173
+
 ---
 
 
@@ -32,3 +35,6 @@ spring:
   config:
     activeate:
       on-profile: prod
+
+client:
+  url: http://florography.store
