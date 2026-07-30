@@ -74,7 +74,7 @@ jobs:
 
       - name: Springboot Build and Docker image build and push
         run: |
-          echo ${{env.APPLICATION_SECRET}} | base64 --decode > ./src/main/resources/application-secret.yml
+          echo ${{env.APPLICATION_SECRET}} | base64 --decode > ./src/main/resources/application-secret.yaml
           echo "${{env.DOCKER_PASSWORD}}" | docker login -u ${{env.DOCKER_USERNAME}} --password-stdin
           
           docker build -t ${{env.DOCKER_USERNAME}}/spring-app:latest .
