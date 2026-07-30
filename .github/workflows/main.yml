@@ -7,7 +7,7 @@ on:
     branches: [deploy-jo, deploy-jh, deploy-hj, deploy-wr]
 
 jobs:
-  build-deploy-junil:
+  build-deploy-florography:
     runs-on: ubuntu-22.04
     steps:  
       - name: "환경변수 세팅"
@@ -74,11 +74,11 @@ jobs:
 
       - name: Springboot Build and Docker image build and push
         run: |
-          echo ${{env.APPLICATION_SECRET}} | base64 --decode > ./src/main/resources/application-secret.yaml
+          echo ${{env.APPLICATION_SECRET}} | base64 --decode > ./src/main/resources/application-secret.yml
           echo "${{env.DOCKER_PASSWORD}}" | docker login -u ${{env.DOCKER_USERNAME}} --password-stdin
           
           docker build -t ${{env.DOCKER_USERNAME}}/spring-app:latest .
-          docker push ${{env.DOCKER_USERNAME}}/springboot-app:latest
+          docker push ${{env.DOCKER_USERNAME}}/spring-app:latest
 
       - name: GCP SSH REMOTE 원격접속
         uses: appleboy/ssh-action@v1.0.3
