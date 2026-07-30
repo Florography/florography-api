@@ -37,4 +37,4 @@ spring:
       on-profile: prod
 
 client:
-  url: http://florography.store
+  url: https://florography.store
