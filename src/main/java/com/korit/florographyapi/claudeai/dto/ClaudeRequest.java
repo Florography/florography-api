@@ -1,4 +1,4 @@
-package com.korit.florographyapi.claudai.dto;
+package com.korit.florographyapi.claudeai.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -12,4 +12,6 @@ import lombok.NoArgsConstructor;
 public class ClaudeRequest {
     public String sessionId;
     public String meesage;
+    public Integer moodIndex;
+    public String userId;
 }

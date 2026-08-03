@@ -1,5 +1,7 @@
 package com.korit.florographyapi.seedrecord.service;
 
+import com.korit.florographyapi.claudeai.dto.ClaudeRequest;
+import com.korit.florographyapi.claudeai.service.ClaudeService;
 import com.korit.florographyapi.seedrecord.dto.SeedrecordCreateRequest;
 import com.korit.florographyapi.seedrecord.dto.SeedrecordModifyRequest;
 import com.korit.florographyapi.seedrecord.dto.SeedrecordResponse;
@@ -17,18 +19,30 @@ import java.util.List;
 @RequiredArgsConstructor
 public class SeedrecordService {
     private final SeedrecordMapper seedrecordMapper;
+    private final ClaudeService claudeService;
     
     public CreateResponse create(SeedrecordCreateRequest dto) {
+        System.out.println("SeedRecordService: Start");
+
+        ClaudeRequest claudeRequest = ClaudeRequest.builder()
+                .sessionId(dto.getUserId())
+                .meesage(dto.getSentence())
+                .moodIndex(dto.getMoodIdx())
+                .build();
+
+        String aiComment = claudeService.getPost(claudeRequest);
+
         Seedrecord seedrecord = Seedrecord.builder()
                 .userId(dto.getUserId())
                 .sentence(dto.getSentence())
                 .moodIdx(dto.getMoodIdx())
-                .aiComment("가나다라")
+                .aiComment(aiComment)
                 .createdDate(LocalDate.now())
                 .build();
         System.out.println(dto);
         seedrecordMapper.insert(seedrecord);
-        
+
+        System.out.println("SeedRecordService: End");
         return CreateResponse.builder()
                 .domainName("comment")
                 .createdIds(null)
