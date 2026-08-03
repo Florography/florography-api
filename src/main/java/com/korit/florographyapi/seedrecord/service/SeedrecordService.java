@@ -71,4 +71,14 @@ public class SeedrecordService {
         System.out.println(seedrecordResponseList);
         return seedrecordResponseList;
     }
+
+    public List<SeedrecordResponse> getByUserIdAndDate(String userId, String date) {
+        System.out.println("SeedRecordGetByUserIdAndDate: Start");
+        List<SeedrecordResponse> seedrecordResponseList = seedrecordMapper.selectByUserIdAndDate(userId, date)
+                .stream()
+                .map(Seedrecord::toResponse)
+                .toList();
+        System.out.println("SeedRecordGetByUserIdAndDate: End");
+        return seedrecordResponseList;
+    }
 }

@@ -38,6 +38,13 @@ public class SeedrecordController {
         return ResponseEntity.ok(ApiResponse.success(seedrecordService.getByUserId(userId)));
     }
 
+    @GetMapping("/getuser/date")
+    public ResponseEntity<ApiResponse<List<SeedrecordResponse>>> getByUserIdAndDate(
+            @RequestParam String userId,
+            @RequestParam String date) {
+        return ResponseEntity.ok(ApiResponse.success(seedrecordService.getByUserIdAndDate(userId, date)));
+    }
+
     @PutMapping
     public ResponseEntity<ApiResponse<?>> modify(@RequestBody SeedrecordModifyRequest dto) {
         seedrecordService.modify(dto);
