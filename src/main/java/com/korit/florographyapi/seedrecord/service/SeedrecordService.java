@@ -24,7 +24,6 @@ public class SeedrecordService {
     public CreateResponse create(SeedrecordCreateRequest dto) {
         System.out.println("SeedRecordService: Start");
         ClaudeRequest claudeRequest = ClaudeRequest.builder()
-                .sessionId(dto.getUserId())
                 .meesage(dto.getSentence())
                 .moodIndex(dto.getMoodIdx())
                 .build();
