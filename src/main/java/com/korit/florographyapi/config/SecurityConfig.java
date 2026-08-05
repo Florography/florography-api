@@ -42,11 +42,13 @@ public class SecurityConfig {
         http.cors(cors -> Customizer.withDefaults());
         http.sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
 
-        http.exceptionHandling(ex -> ex
-                .defaultAuthenticationEntryPointFor(
-                        restAuthEntryPoint,
-                        request -> request.getRequestURI().startsWith("/api")
-                )
+        http.exceptionHandling(ex -> {
+                ex.defaultAuthenticationEntryPointFor(
+                                        restAuthEntryPoint,
+                                        request -> request.getRequestURI().startsWith("/api")
+                                );
+                ex.authenticationEntryPoint(restAuthEntryPoint);
+            }
         );
 
         http.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
