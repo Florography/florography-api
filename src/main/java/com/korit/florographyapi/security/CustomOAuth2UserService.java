@@ -17,6 +17,9 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
 
     @Override
     public OAuth2User loadUser(OAuth2UserRequest userRequest) throws OAuth2AuthenticationException {
+        System.out.println("=====================================================================================");
+        System.out.println("===============================현재 Claude API 적용 중 ================================");
+        System.out.println("=====================================================================================");
         System.out.println("OAuth2UserService Start");
         OAuth2User auth2User = super.loadUser(userRequest);
         System.out.println(auth2User.getAttributes());

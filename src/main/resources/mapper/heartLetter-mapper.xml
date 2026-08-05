@@ -6,7 +6,7 @@
 
     <insert id="insert" useGeneratedKeys="true" keyProperty="id">
         insert into heart_letter values
-        (default, #{userId}, #{title}, #{recipient}, #{body}, #{paperTheme}, #{fontSize}, #{moodIdx}, #{createdAt})
+        (default, #{userId}, #{title}, #{recipient}, #{body}, #{paperTheme}, #{fontSize}, #{createdAt})
     </insert>
     <update id="update">
         update

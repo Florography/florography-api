@@ -2,10 +2,7 @@ spring:
   application:
     name: florography
   profiles:
-    group:
-      def: [dev, secret]
-      prod: [prod, secret]
-    include: prod
+    active: secret
 
 mybatis:
   mapper-locations: classpath:mapper/**/*.xml
@@ -17,24 +14,6 @@ mybatis:
 app:
   oauth2:
     redirect-uri: http://florography.store/auth/oauth2/callback
-
----
-
-spring:
-  config:
-    activeate:
-      on-profile: dev
-
-client:
-  url: http://localhost:5173
-
----
-
-
-spring:
-  config:
-    activeate:
-      on-profile: prod
 
 client:
   url: https://florography.store

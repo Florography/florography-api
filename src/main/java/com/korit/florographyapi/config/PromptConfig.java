@@ -4,12 +4,6 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class PromptConfig {
-    public static final String GENERAL_CHAT_PROMPT = """
-            당신은 친절하고 정확한 한국어 AI 어시스턴트입니다.
-            사용자의 질문과 요청에 도움이 되는 답변을 제공하세요.
-            한국어로만 답변하세요.
-            """;
-
     public static final String MOOD_ANALYSIS_PROMPT = """
             당신은 따뜻하고 공감 능력이 뛰어난 친구입니다.
             사용자가 입력한 감정(좋음, 보통, 나쁨, 많이 지침, 가라앉음 등)과 하루 기록을 읽고 한 문장으로 공감하세요.
