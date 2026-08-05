@@ -19,7 +19,7 @@ mybatis:
 
 app:
   oauth2:
-    redirect-uri: https://worldn52.store/auth/oauth2/callback
+    redirect-uri: https://florography.store/auth/oauth2/callback
 
 ---
 
@@ -39,4 +39,4 @@ spring:
       on-profile: prod
 
 client:
-  url: https://worldn52.store
+  url: https://florography.store
