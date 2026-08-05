@@ -13,6 +13,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.security.web.authentication.SimpleUrlAuthenticationSuccessHandler;
@@ -32,6 +33,9 @@ public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
     private final JwtProvider jwtProvider;
     private final PlantStatusMapper plantStatusMapper;
     private final LinkTokenService linkTokenService;
+
+    @Value("${client.url}")
+    private String clientUrl;
 
     private static Long get64MostSignificantBitsForVersion1() {
         final long currentTimeMillis = System.currentTimeMillis();
@@ -77,7 +81,7 @@ public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
 
         if (linkToken == null) {
             // 토큰이 만료되었거나 유효하지 않음
-            String errorTarget = UriComponentsBuilder.fromUriString("http://localhost:5173/mypage")
+            String errorTarget = UriComponentsBuilder.fromUriString(clientUrl + "/home")
                     .queryParam("link", "error")
                     .queryParam("reason", "invalid_token")
                     .build().toUriString();
@@ -91,7 +95,7 @@ public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
         // 이미 다른 계정에 연동된 providerId인지 확인
         ProviderUser existing = userMapper.selectByProviderId(providerId);
         if (existing != null) {
-            String errorTarget = UriComponentsBuilder.fromUriString("http://localhost:5173/mypage")
+            String errorTarget = UriComponentsBuilder.fromUriString(clientUrl + "/home")
                     .queryParam("link", "error")
                     .queryParam("reason", "already_linked")
                     .build().toUriString();
@@ -102,7 +106,7 @@ public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
         // 같은 provider로 이미 연동되어 있는지 확인
         ProviderUser duplicateProvider = userMapper.selectByProviderAndUid(provider, linkToken.getUid());
         if (duplicateProvider != null) {
-            String errorTarget = UriComponentsBuilder.fromUriString("http://localhost:5173/mypage")
+            String errorTarget = UriComponentsBuilder.fromUriString(clientUrl + "/home")
                     .queryParam("link", "error")
                     .queryParam("reason", "provider_already_linked")
                     .build().toUriString();
@@ -122,7 +126,7 @@ public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
 
         System.out.println("소셜 계정 연동 완료: provider=" + provider + ", uid=" + linkToken.getUid());
 
-        String successTarget = UriComponentsBuilder.fromUriString("http://localhost:5173/mypage")
+        String successTarget = UriComponentsBuilder.fromUriString(clientUrl + "/home")
                 .queryParam("link", "success")
                 .queryParam("provider", provider)
                 .build().toUriString();
@@ -225,7 +229,7 @@ public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
 //            user = userMapper.selectByUserId(foundUser.getUid());
 //            System.out.println("유저 발견!: " + user);
 //        }
-            String target = UriComponentsBuilder.fromUriString("http://localhost:5173/auth/oauth2/callback")
+            String target = UriComponentsBuilder.fromUriString(clientUrl + "/auth/oauth2/callback")
                     .queryParam("accessToken", jwtProvider.createToken(String.valueOf(user.getId())))
                     .build().toUriString();
 
