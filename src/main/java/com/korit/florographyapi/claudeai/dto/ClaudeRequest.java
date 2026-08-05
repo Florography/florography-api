@@ -10,7 +10,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ClaudeRequest {
-    public String sessionId;
     public String meesage;
     public Integer moodIndex;
     public String userId;
