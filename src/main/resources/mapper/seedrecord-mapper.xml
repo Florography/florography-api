@@ -69,5 +69,23 @@
             user_id = #{userId}
     </select>
 
+    <select id="selectByUserIdAndDate" resultMap="SeedRecordResultMap">
+        select
+        s.id as seedrecord_id,
+        s.user_id,
+        s.sentence,
+        s.mood_idx,
+        s.ai_comment,
+        s.created_date,
+
+        m.id as mood_id,
+        m.mood as mood_name
+        from
+        seedrecord s
+        left join mood m on m.id = s.mood_idx
+        where
+        s.user_id = #{userId}
+        and DATE_FORMAT(s.created_date, '%Y-%m-%d') = #{date}
+    </select>
 
 </mapper>

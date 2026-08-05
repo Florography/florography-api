@@ -11,4 +11,5 @@ public interface SeedrecordMapper {
     List<Seedrecord> selectAllSeedrecord(Long userId);
     int update(Seedrecord comment);
     List<Seedrecord> selectByUserId(String userId);
+    List<Seedrecord> selectByUserIdAndDate(String userId, String date);
 }
