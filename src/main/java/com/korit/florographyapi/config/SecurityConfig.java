@@ -6,6 +6,7 @@ import com.korit.florographyapi.security.Jwt.JwtFilter;
 import com.korit.florographyapi.security.OAuth2LoginSuccessHandler;
 import com.korit.florographyapi.security.RestAuthEntryPoint;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.Customizer;
@@ -31,6 +32,9 @@ public class SecurityConfig {
     private final OAuth2LoginSuccessHandler oAuth2LoginSuccessHandler;
     private final RestAuthEntryPoint restAuthEntryPoint;
     private final ClientRegistrationRepository clientRegistrationRepository;
+
+    @Value("${client.url}")
+    private String clientUrl;
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) {
@@ -77,12 +81,7 @@ public class SecurityConfig {
     @Bean
     CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration corsConfiguration = new CorsConfiguration();
-        corsConfiguration.setAllowedOrigins(List.of(
-                "http://localhost:5173",
-                "http://localhost:5174",
-                "http://localhost:5175",
-                "http://localhost:3000"
-        ));
+        corsConfiguration.setAllowedOrigins(List.of(clientUrl));
         corsConfiguration.setAllowedMethods(List.of("POST", "GET", "PUT", "PATCH", "DELETE", "OPTIONS"));
         corsConfiguration.setAllowedHeaders(List.of("Authorization", "Content-Type", "X-Dev-Token"));
         corsConfiguration.setAllowCredentials(true);

@@ -43,11 +43,11 @@ public class ClaudeService {
         }
 
         System.out.println("Claude: C");
-        List<MessageParam> history = historyStore.computeIfAbsent(dto.sessionId, id -> new CopyOnWriteArrayList<>());
-        history.add(MessageParam.builder()
-                .role(MessageParam.Role.USER)
-                .content(dto.meesage)
-                .build());
+//        List<MessageParam> history = historyStore.computeIfAbsent(id -> new CopyOnWriteArrayList<>());
+//        history.add(MessageParam.builder()
+//                .role(MessageParam.Role.USER)
+//                .content(dto.meesage)
+//                .build());
         System.out.println("Claude: E");
 
 //        MessageCreateParams.Builder paramsBuilder = MessageCreateParams.builder()
@@ -67,7 +67,7 @@ public class ClaudeService {
                                 .build());
         // 기분도 넣어야 하는데.. 어떻게 넣을까...?
 
-        history.forEach(params::addMessage);
+//        history.forEach(params::addMessage);
 
         Message response = client.messages().create(params.build());
 
@@ -76,10 +76,10 @@ public class ClaudeService {
                 .map(textBlock -> textBlock.text())
                 .reduce("", String::concat);
 
-        history.add(MessageParam.builder()
-                .role(MessageParam.Role.ASSISTANT)
-                .content(replyText)
-                .build());
+//        history.add(MessageParam.builder()
+//                .role(MessageParam.Role.ASSISTANT)
+//                .content(replyText)
+//                .build());
 
         System.out.println("AI의 한마디: " + replyText);
         return replyText;

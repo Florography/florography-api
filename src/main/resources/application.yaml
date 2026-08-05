@@ -8,7 +8,7 @@ spring:
       dev: [dev, secret]
       prod: [prod, secret]
 
-    active: dev
+    active: prod
 
 mybatis:
   mapper-locations: classpath:mapper/**/*.xml
