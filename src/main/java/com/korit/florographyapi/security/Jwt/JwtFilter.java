@@ -28,8 +28,6 @@ public class JwtFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
 
 
-
-
         String authorization = request.getHeader("Authorization");
         if (authorization != null && authorization.startsWith("Bearer ")) {
             String accessToken = authorization.substring(7);
@@ -40,6 +38,7 @@ public class JwtFilter extends OncePerRequestFilter {
                 Authentication authentication = new UsernamePasswordAuthenticationToken(userId, "", List.of(new SimpleGrantedAuthority("ROLE_USER")));
                 SecurityContextHolder.getContext().setAuthentication(authentication);
             } catch (io.jsonwebtoken.JwtException e) {
+                e.printStackTrace();
                 // 토큰이 만료되었거나 유효하지 않은 경우 무시
                 // SecurityContext에 인증 정보가 들어가지 않으므로 Spring Security가 알아서 401(Unauthorized) 또는 403 처리를 합니다.
             }

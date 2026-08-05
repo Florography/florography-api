@@ -41,6 +41,8 @@ public class SecurityConfig {
         http.csrf(csrf -> csrf.disable());
         http.cors(cors -> Customizer.withDefaults());
         http.sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
+        http.formLogin(fromLogin -> fromLogin.disable());
+        http.httpBasic(httpBasic -> httpBasic.disable());
 
         http.exceptionHandling(ex -> {
                 ex.defaultAuthenticationEntryPointFor(
@@ -64,6 +66,7 @@ public class SecurityConfig {
         );
 
         http.authorizeHttpRequests(req -> {
+            req.requestMatchers("/", "/login", "/login/**", "/oauth2/**", "/abc/**", "/error", "/error/**").permitAll();
             req.requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/api/auth/**", "/api/images/**").permitAll();
 
 //            req.requestMatchers("/api/shareboard/**").permitAll(); //토큰을 없이 인증위해서
@@ -72,7 +75,6 @@ public class SecurityConfig {
 
 //            req.requestMatchers("/api/heartletter", "/api/heartletter/", "/api/heartletter/**").permitAll();// heartletter 토큰없이 확인하기 위해 넣은것임
             req.requestMatchers("/api/mood", "/api/seedrecord", "/api/seedrecord/**").permitAll();
-            req.requestMatchers("/", "/login", "/login/**", "/oauth2/**").permitAll();
 
             req.anyRequest().authenticated();
         });

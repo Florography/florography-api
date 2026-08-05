@@ -48,6 +48,7 @@ public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
 
     @Override
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication) throws IOException, ServletException {
+        System.out.println(authentication.getPrincipal());
         System.out.println("Insert Start");
         OAuth2User auth2User = (OAuth2User) authentication.getPrincipal();
         Map<String, Object> attributes = auth2User.getAttributes();
@@ -81,7 +82,7 @@ public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
 
         if (linkToken == null) {
             // 토큰이 만료되었거나 유효하지 않음
-            String errorTarget = UriComponentsBuilder.fromUriString("http://localhost:5173/mypage")
+            String errorTarget = UriComponentsBuilder.fromUriString(clientUrl + "/home")
                     .queryParam("link", "error")
                     .queryParam("reason", "invalid_token")
                     .build().toUriString();
@@ -95,7 +96,7 @@ public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
         // 이미 다른 계정에 연동된 providerId인지 확인
         ProviderUser existing = userMapper.selectByProviderId(providerId);
         if (existing != null) {
-            String errorTarget = UriComponentsBuilder.fromUriString("http://localhost:5173/home")
+            String errorTarget = UriComponentsBuilder.fromUriString(clientUrl + "/home")
                     .queryParam("link", "error")
                     .queryParam("reason", "already_linked")
                     .build().toUriString();
@@ -106,7 +107,7 @@ public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
         // 같은 provider로 이미 연동되어 있는지 확인
         ProviderUser duplicateProvider = userMapper.selectByProviderAndUid(provider, linkToken.getUid());
         if (duplicateProvider != null) {
-            String errorTarget = UriComponentsBuilder.fromUriString("http://localhost:5173/mypage")
+            String errorTarget = UriComponentsBuilder.fromUriString(clientUrl + "/home")
                     .queryParam("link", "error")
                     .queryParam("reason", "provider_already_linked")
                     .build().toUriString();
@@ -126,7 +127,7 @@ public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
 
         System.out.println("소셜 계정 연동 완료: provider=" + provider + ", uid=" + linkToken.getUid());
 
-        String successTarget = UriComponentsBuilder.fromUriString("http://localhost:5173/mypage")
+        String successTarget = UriComponentsBuilder.fromUriString(clientUrl + "/home")
                 .queryParam("link", "success")
                 .queryParam("provider", provider)
                 .build().toUriString();
@@ -134,7 +135,7 @@ public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
     }
 
     // Boolean 여부로 PlantStatus가 존재하는지 파악하고 없으면 새로운 데이터를 삽입하는 기능
-    private void CheckPlant(String userId){
+    private void checkPlant(String userId){
         PlantStatus[] foundPlants = plantStatusMapper.SelectByUserId(userId);
         System.out.println(foundPlants.length);
         if(foundPlants.length == 0){
@@ -142,7 +143,7 @@ public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
         }
     }
 
-    private User CheckFoundUser(Map<String, Object> attributes){
+    private User checkFoundUser(Map<String, Object> attributes){
         User user = null;
         ProviderUser foundUser = userMapper.selectByProviderId((String) attributes.get("providerId"));
         if (foundUser == null) {
@@ -178,7 +179,7 @@ public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
             System.out.println("유저 발견!: " + user);
         }
 
-        CheckPlant(user.getUid());
+        checkPlant(user.getUid());
 
         return user;
     }
@@ -193,7 +194,7 @@ public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
         System.out.println("유저 판별 여부:" + (String) attributes.get("email"));
         User user ;
 //        try{
-            user = CheckFoundUser(attributes);
+            user = checkFoundUser(attributes);
 //        if (foundUser == null) {
 //            foundUser = ProviderUser.builder()
 //                    .uid(get64MostSignificantBitsForVersion1().toString())
@@ -229,7 +230,7 @@ public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
 //            user = userMapper.selectByUserId(foundUser.getUid());
 //            System.out.println("유저 발견!: " + user);
 //        }
-            String target = UriComponentsBuilder.fromUriString("http://localhost:5173/auth/oauth2/callback")
+            String target = UriComponentsBuilder.fromUriString(clientUrl + "/auth/oauth2/callback")
                     .queryParam("accessToken", jwtProvider.createToken(String.valueOf(user.getId())))
                     .build().toUriString();
 
