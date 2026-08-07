@@ -14,5 +14,5 @@ public class ShareBoardResponse {
     private String body;             // 내용
     private Long like;               // 좋아요 수
     private LocalDateTime createdAt;  // 생성 날짜
-//    private String gardenImage;      // 정원 이미지
+    private String gardenImg;      // 정원 이미지
 }
