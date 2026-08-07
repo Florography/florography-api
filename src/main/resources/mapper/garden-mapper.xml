@@ -33,9 +33,28 @@
     </select>
 
     <select id="selectGardenById" parameterType="Long" resultType="com.korit.florographyapi.entity.Garden">
-        select id, user_id as userId, name, garden_data as gardenData, garden_image as gardenImage, created_at as createdAt, updated_at as updatedAt
-        from garden_data
-        where id = #{id}
+        select
+            id,
+            user_id as userId,
+            name,
+            garden_data as gardenData,
+            garden_image as gardenImage,
+            created_at as createdAt,
+            updated_at as updatedAt
+        from
+            garden_data
+        where
+            id = #{id}
+    </select>
+
+    <select id="selectAllGardenByUserId" resultType="com.korit.florographyapi.entity.Garden">
+        select
+            name,
+            garden_data
+        from
+            garden_data
+        where
+            user_id = #{userId}
     </select>
 
 </mapper>

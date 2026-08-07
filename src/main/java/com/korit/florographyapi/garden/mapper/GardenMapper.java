@@ -16,6 +16,7 @@ public interface GardenMapper {
     Garden selectGardenById(Long id);
 
     void saveGarden(GardenSaveRequest dto);
+    List<Garden> selectAllGardenByUserId(String userId);
 }
 
 

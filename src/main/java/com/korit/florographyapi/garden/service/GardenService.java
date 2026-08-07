@@ -45,4 +45,8 @@ public class GardenService {
 //        System.out.println("======================================");
         return ApiResponse.success();
     }
+
+    public  ApiResponse<List<Garden>> getGardenByUserId(String userId) {
+        return ApiResponse.success(gardenMapper.selectAllGardenByUserId(userId));
+    }
 }

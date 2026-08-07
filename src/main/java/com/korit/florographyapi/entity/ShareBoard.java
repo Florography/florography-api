@@ -20,6 +20,7 @@ public class ShareBoard {
     private String body;             // 내용
     private Long like;               // 좋아요 수
     private LocalDateTime createdAt;  // 생성 날짜
+    private String gardenImg;         //정원 사진
 
     public ShareBoardResponse toResponse() {
         return ShareBoardResponse.builder()
@@ -29,6 +30,7 @@ public class ShareBoard {
                 .body(body)
                 .like(like)
                 .createdAt(createdAt)
+                .gardenImg(gardenImg)
                 .build();
     }
 }

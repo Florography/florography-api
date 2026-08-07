@@ -6,9 +6,9 @@
 
     <insert id="insert" useGeneratedKeys="true" keyProperty="id">
         insert into
-            share_board(id, user_id, type_id, body, `like`, created_at)
+            share_board(id, user_id, type_id, body, `like`, created_at, garden_img)
         values
-            (default, #{userId}, #{typeId}, #{body}, #{like}, #{createdAt})
+            (default, #{userId}, #{typeId}, #{body}, #{like}, #{createdAt}, #{gardenImg})
     </insert>
     <!--게시글 아이디로 본인꺼 출력-->
     <select id="selectByUserId" resultType="com.korit.florographyapi.entity.ShareBoard">
@@ -32,7 +32,8 @@
             type_id,
             body,
             (SELECT COUNT(*) FROM board_like WHERE board_id = share_board.id) as `like`,
-            created_at
+            created_at,
+            garden_img
         FROM
             share_board
         WHERE
@@ -55,7 +56,8 @@
             type_id,
             body,
             (SELECT COUNT(*) FROM board_like WHERE board_id = share_board.id) as `like`,
-            created_at
+            created_at,
+            garden_img
         from
             share_board
         WHERE
@@ -145,5 +147,4 @@
         and
             user_id = #{userId}
     </delete>
-
 </mapper>

@@ -41,4 +41,9 @@ public class GardenController {
         System.out.println("getAllGardenId");
         return ResponseEntity.ok(gardenService.getGardenById(id));
     }
+
+    @GetMapping("/{userId}")
+    public ResponseEntity<ApiResponse<?>> getGardenByUserId(@PathVariable String userId) {
+        return ResponseEntity.ok(gardenService.getGardenByUserId(userId));
+    }
 }
